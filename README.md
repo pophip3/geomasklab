@@ -75,11 +75,7 @@ cd geomasklab
 
 The fixed review version is [v1.0.0-submission.20261018.1](https://github.com/pophip3/geomasklab/tree/v1.0.0-submission.20261018.1), archived at [Zenodo DOI 10.5281/zenodo.23447736](https://doi.org/10.5281/zenodo.23447736).
 A downloadable copy is `GeoMaskLab-1.0.0-submission-20261018-final-source.zip`.
-The [research-data release](https://github.com/pophip3/geomasklab/releases/tag/v1.0.0-repro.20261016) supplies
-`GeoMaskLab_Supplementary_Reproducibility_Evidence_20261018_v7.zip`, experiment records
-and the original water V5 checkpoint. Its entry guides describe the source and
-data needed for each reproduction task. See [submission identities](docs/submission_20261018.md)
-for the fixed commit, checksums and historical versions.
+The [research-data release](https://github.com/pophip3/geomasklab/releases/tag/v1.0.0-repro.20261016) lists the three archives cited in the article and the V5 water checkpoint. See [submission identities](docs/submission_20261018.md) for the fixed commit, checksums and historical versions.
 
 ### Windows PowerShell
 
@@ -161,7 +157,9 @@ reports `"passed": true` when all checks succeed.
 
 ## Reproduce paper results (How to reproduce results)
 
-After installation, run the paper measurement helper from the repository root:
+To repeat the additional checks in Sections 2.2, 3 and 4, download [Supplementary Material 3](https://github.com/pophip3/geomasklab/releases/download/v1.0.0-repro.20261016/GeoMaskLab_SM3_Verification_20261227.zip) and follow the README inside the ZIP. It includes the three-class test, the masks used in all 84 comparisons and the counts for the six images and 65 water scenes. These checks run offline without model weights.
+
+After installing GeoMaskLab, you can reproduce Figure 4 from the project directory.
 
 ```powershell
 .\.venv\Scripts\python.exe examples/reproduce_paper_results.py
@@ -190,9 +188,7 @@ the saved foreground difference is **-79,601 pixels**, entirely outside that dom
 The PNG reconstructs the measurement panels; publication artwork is supplied
 with the article's LaTeX source.
 
-For **Table 4, Supplementary Figure S1 and Section 3.4**, download
-`GeoMaskLab_Supplementary_Experiment_Records.zip` from the
-[reproduction release](https://github.com/pophip3/geomasklab/releases/tag/v1.0.0-repro.20261016), place it in the
+For **Table 4, Supplementary Figure S1 and Section 3.4**, download [Supplementary Material 2](https://github.com/pophip3/geomasklab/releases/download/v1.0.0-repro.20261016/GeoMaskLab_Supplementary_Experiment_Records.zip). Place `GeoMaskLab_Supplementary_Experiment_Records.zip` in the
 repository root and run:
 
 ```powershell
@@ -204,11 +200,8 @@ the twelve S1 coverage values from recorded counts, plus the 65-scene water
 totals: **IoU 82.27%, Dice 90.27%, precision 97.43%, recall 84.09%**.
 Results are saved as `table4_metrics.csv` and `water_metrics.json`.
 
-For new inference on the six selected WHU/iSAID images and the Figure 5 aircraft
-case, obtain the official inputs and model assets and follow the reconstruction
-guides in the reproducibility supplement. The water V5 checkpoint is supplied as
-`GeoMaskLab_Water_V5_Checkpoint.zip` in the same deposit and in the
-[reproduction release](https://github.com/pophip3/geomasklab/releases/tag/v1.0.0-repro.20261016).
+To regenerate the six WHU/iSAID predictions or the P1133 aircraft mask in Figure 5, follow the guides in [Supplementary Material 1](https://github.com/pophip3/geomasklab/releases/download/v1.0.0-repro.20261016/GeoMaskLab_Supplementary_Reproducibility_Evidence_20261018_v7.zip) (`GeoMaskLab_Supplementary_Reproducibility_Evidence_20261018_v7.zip`). They identify the required imagery, labels and model files.
+The [V5 water checkpoint](https://github.com/pophip3/geomasklab/releases/download/v1.0.0-repro.20261016/GeoMaskLab_Water_V5_Checkpoint.zip) is a separate download.
 Follow the [65-scene inference guide](evaluation/water_v5/README.md) to regenerate
 the water masks and check every scene against the manuscript counts.
 See the [result-by-result reproduction guide](docs/reproduce_paper_results.md)
